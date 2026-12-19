@@ -1,89 +1,202 @@
-# Smart Desk Assistant
+# Smart Desk Assistant 🚀
 
-The **Smart Desk Assistant** is a Raspberry-Pi-based study companion that combines a web UI, computer vision, facial recognition, application monitoring, logging, report generation, and hardware feedback.
+### An Intelligent Computer Vision-Based Study Companion
 
-The goal of the system is to help a user maintain focus during timed study sessions. During a session, the system monitors several signals:
+Smart Desk Assistant is a Raspberry Pi-oriented intelligent study companion designed to improve productivity and minimize distractions during study sessions. It integrates computer vision, facial recognition, real-time monitoring, automated hardware feedback, and a web-based dashboard into a unified application.
 
-- whether the user's face is visible
-- approximate head direction and attention state
-- coarse posture state
-- whether a phone is detected in the camera view
-- whether a distracting application/window is active
-- whether the user has stayed distracted long enough to receive a warning or hardware response
+The system monitors user attention, posture, phone usage, and active applications to identify potential distractions and provide timely feedback.
 
-The main entry point of the project is **`UI.py`**. It starts the Flask web interface, manages user flow, launches the real-time focus detection process, controls hardware outputs, and connects to the logging/reporting system.
+**Project Status:** Developed and tested locally  
+**Role:** Independent Contributor & Project Maintainer  
+**Repository:** [Smart Desk Assistant](https://github.com/Asquareeee/Smart-Desk-Assistant)
 
-## Main Features
+---
 
-- Web-based user interface built with Flask
-- Guest and registered-user workflow
-- Facial recognition with DeepFace
-- Real-time webcam-based focus monitoring with OpenCV and MediaPipe
-- Posture, phone, and app/window distraction detection
-- LED brightness feedback based on a light sensor
-- Buzzer and water pump feedback for warnings and persistent distraction
-- Structured JSONL logging
-- Session report generation
+## ✨ Key Features
 
-## High-Level System Flow
+- **Web-Based Dashboard:** Flask-powered interface for managing users and study sessions.
+- **Facial Recognition:** DeepFace-based identity verification and registered-user workflow.
+- **Real-Time Focus Monitoring:** Webcam-based monitoring using OpenCV and MediaPipe.
+- **Distraction Detection:** Identifies phone usage, head direction, posture warnings, and distracting applications.
+- **Automated Hardware Feedback:** LED indicators, buzzer alerts, and water pump control through GPIO.
+- **Focus Session Management:** Supports structured focus and break sessions.
+- **Event Logging:** Records system events using structured JSONL logs.
+- **Session Reports:** Generates readable summaries of study sessions.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Web Framework | Flask |
+| Computer Vision | OpenCV, MediaPipe |
+| Facial Recognition | DeepFace |
+| Deep Learning | TensorFlow |
+| Frontend | HTML, CSS, JavaScript |
+| Hardware Integration | Raspberry Pi GPIO, gpiozero |
+| Data Logging | JSONL |
+| Development Tools | Git, GitHub, VS Code |
+
+## 🏗️ System Architecture
+
+The application follows a modular architecture connecting the web interface, user management, computer vision engine, and hardware feedback components.
 
 ```text
-User
-  ↓
-Flask Web UI (UI.py)
-  ↓
-User recognition / guest mode
-  ↓
-Focus session starts
-  ↓
-combined_focus_prototype_v5.py monitors:
-  - face attention
-  - posture
-  - phone detection
-  - active app/window
-  ↓
-Decision engine produces:
-  - FOCUSED
-  - DISTRACTED
-  - PHONE DETECTED
-  - HEAD DOWN
-  - POSTURE WARNING
-  - DISTRACTING APP
-  ↓
-System response:
-  - visual status window
-  - UI warning
-  - buzzer
-  - water pump trigger
-  - JSONL event logs
-  ↓
-report_generator.py creates a readable session summary
+                 USER
+                   |
+                   v
+             FLASK WEB UI
+                UI.py
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+     User Management   Focus Session
+     & Face Recognition   Controller
+          |                 |
+          v                 v
+      DeepFace       Computer Vision Engine
+                     OpenCV / MediaPipe
+                           |
+                           v
+                  Distraction Detection
+                           |
+                           v
+                    Decision Engine
+                           |
+             +-------------+-------------+
+             |             |             |
+             v             v             v
+          LED Alerts   Buzzer Alert   Pump Control
+             |
+             v
+       Event Logging
+             |
+             v
+       Session Reports
 ```
 
-## Repository Guide
+## 📂 Project Structure
 
-Recommended documentation files:
+```text
+Smart-Desk-Assistant/
+│
+├── docs/
+│   └── documents/
+│
+├── hardware/
+│
+├── logging/
+│   ├── logger.py
+│   ├── report_generator.py
+│   └── sessionid_helper.py
+│
+├── models/
+│
+├── prototype/
+│
+├── src/
+│   ├── environment/
+│   ├── face_recognition/
+│   │   ├── Identify.py
+│   │   ├── User.py
+│   │   └── testmain.py
+│   │
+│   └── main_controller/
+│       ├── UI.py
+│       └── ui_templates.py
+│
+├── tests/
+│   └── Casey/
+│       └── combined_focus_prototype_v5.py
+│
+├── requirements.txt
+├── requirements-hardware.txt
+├── .gitignore
+└── README.md
+```
 
-- [`docs/documents/01_architecture.md`](docs/documents/01_architecture.md) — overall system architecture
-- [`docs/documents/02_file_map.md`](docs/documents/02_file_map.md) — explanation of each Python file
-- [`docs/documents/03_distraction_detection_v5.md`](docs/documents/03_distraction_detection_v5.md) — detailed explanation of the focus/distraction detection engine
-- [`docs/documents/04_logging_and_reports.md`](docs/documents/04_logging_and_reports.md) — logging format and report generation
-- [`docs/documents/05_tools_and_dependencies.md`](docs/documents/05_tools_and_dependencies.md) — software tools and libraries
-- [`docs/documents/06_presentation_notes.md`](docs/documents/06_presentation_notes.md) — presentation and Q&A notes
+## ⚙️ Installation & Setup
 
-## Main Runtime Files
+### 1. Clone the repository
 
-| File                             | Purpose                                                         |
-|----------------------------------|-----------------------------------------------------------------|
-| `UI.py`                          | Main Flask UI, session manager, hardware control, report viewer |
-| `combined_focus_prototype_v5.py` | Real-time focus/distraction/posture/app detection               |
-| `Identify.py`                    | DeepFace-based one-time facial recognition                      |
-| `testmain.py`                    | User registration, profile loading/saving, photo capture        |
-| `User.py`                        | User profile object and command-line profile menu               |
-| `logger.py`                      | Thread-safe structured JSONL event logger                       |
-| `report_generator.py`            | Session log summarizer and HTML report generator                |
-| `sessionid_helper.py`            | Small utility for generating session IDs                        |
+```bash
+git clone https://github.com/Asquareeee/Smart-Desk-Assistant.git
+cd Smart-Desk-Assistant
+```
 
-## Notes
+### 2. Create a virtual environment
 
-This project is designed as a prototype. The distraction and posture states are produced by interpretable heuristics, not by a medically validated ergonomic model or full eye-tracking model. The hardware feedback system should be tested carefully and used only in a safe demo configuration.
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+On Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+For Raspberry Pi hardware-specific dependencies, refer to `requirements-hardware.txt` and the hardware documentation.
+
+### 4. Run the application
+
+```bash
+python src/main_controller/UI.py
+```
+
+Open your browser:
+
+```text
+http://localhost:5000
+```
+
+**Note:** The application is designed primarily for Raspberry Pi hardware. Running it on Windows may require hardware-specific modifications or disabling GPIO-dependent functionality. Camera permissions, model downloads, and operating-system-specific dependencies may also be required.
+
+## 👨‍💻 My Contributions
+
+As an independent contributor and project maintainer, I continued working on the project beyond its initial implementation.
+
+- Explored and understood the existing architecture and integrated software components.
+- Worked on local environment configuration and dependency management.
+- Independently continued project development, debugging, and testing.
+- Worked with Python, Flask, OpenCV, DeepFace, and computer vision components.
+- Tested the integration of the web interface, focus-monitoring workflow, logging, and reporting.
+- Prepared the project for continued development and public GitHub collaboration.
+
+My focus has been on understanding and extending an integrated computer-vision-based application while strengthening practical skills in Python development, debugging, and system integration.
+
+## 🔮 Future Enhancements
+
+- AI-based personalized productivity recommendations.
+- More accurate attention and posture classification.
+- Advanced analytics dashboard with visual reports.
+- Cloud-based storage and synchronization.
+- Improved cross-platform hardware compatibility.
+- Enhanced session analytics and productivity tracking.
+
+## 📚 Documentation
+
+For additional technical information, explore:
+
+- [System Architecture](docs/documents/01_architecture.md)
+- [Project File Map](docs/documents/02_file_map.md)
+- [Distraction Detection Engine](docs/documents/03_distraction_detection_v5.md)
+- [Logging and Reports](docs/documents/04_logging_and_reports.md)
+- [Tools and Dependencies](docs/documents/05_tools_and_dependencies.md)
+
+## 🙏 Acknowledgements
+
+This repository builds upon an existing Smart Desk Assistant project. Credit and acknowledgement are retained for the original developers and their contributions.
