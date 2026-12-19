@@ -227,3 +227,7 @@ environment_logs/
 *.tmp
 *.bak
 .DS_Store
+
+# Smart Desk Assistant generated files
+logging/logs/
+logging/reports/
